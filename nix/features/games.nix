@@ -3,15 +3,18 @@
 
   environment.systemPackages = with pkgs; [
     lutris
+    bottles
     protonup-qt
-    (retroarch.withCores
-      (cores: with cores; [
-        swanstation     # PS1 - modern
-        beetle-psx-hw   # PS1 - accurate
-        snes9x          # SNES
-        mgba            # GBA
+    pcsx2
+    umu-launcher
+    (retroarch.withCores (
+      cores: with cores; [
+        swanstation # PS1 - modern
+        beetle-psx-hw # PS1 - accurate
+        snes9x # SNES
+        mgba # GBA
         genesis-plus-gx # Genesis
-      ])
-    )
+      ]
+    ))
   ];
 }

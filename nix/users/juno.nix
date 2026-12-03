@@ -33,7 +33,11 @@
   users.users."juno" = {
     isNormalUser = true;
     description = "juno";
-    extraGroups = [ "networkmanager" "wheel" "docker" ];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+      "docker"
+    ];
     packages = with pkgs; [
       librewolf
       ungoogled-chromium
@@ -56,6 +60,10 @@
       opencode
       pi-coding-agent
       antigravity-ide
+      geogebra6
+      aria2
+      yt-dlp
+      ffmpeg
     ];
   };
 
@@ -109,6 +117,9 @@
 
   virtualisation.docker.enable = true;
 
-  nix.settings.experimental-features = ["nix-command" "flakes"];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
   nix.settings.accept-flake-config = false;
 }

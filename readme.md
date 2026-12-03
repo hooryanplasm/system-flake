@@ -32,7 +32,7 @@ Update
 sudo nix flake update
 ```
 
-Clean (yes I dont keep backups)
+Clean
 ``` bash
 sudo nix-collect-garbage -d
 ```
