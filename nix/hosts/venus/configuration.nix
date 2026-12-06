@@ -46,5 +46,6 @@
 
     supabase-cli
     wine64
+    hamster
   ];
 }
