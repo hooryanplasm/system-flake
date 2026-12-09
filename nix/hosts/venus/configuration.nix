@@ -47,5 +47,6 @@
     supabase-cli
     wine64
     hamster
+    nvtopPackages.intel
   ];
 }
