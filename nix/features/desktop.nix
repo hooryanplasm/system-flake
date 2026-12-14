@@ -1,41 +1,25 @@
 { pkgs, inputs, ... }: {
   imports = [
-    inputs.noctalia-greeter.nixosModules.default
+    inputs.umbriel.nixosModules.default
     inputs.noctalia.nixosModules.default
+    inputs.noctalia-greeter.nixosModules.default
+    inputs.luciole.nixosModules.default
   ];
 
-  environment.systemPackages = with pkgs; [
-    # inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
-    xwayland-satellite
-    ddcutil
-    blueman
-    gnome-text-editor
-    kdePackages.koko
-    gnome-feeds
-    nautilus
-    mpv
-    font-manager
-    swayimg
-    gpu-screen-recorder
-    alsa-utils
-    alsa-tools
-  ];
+  # Optional DDC/CI backend for Noctalia's external-monitor brightness control.
+  environment.systemPackages = [ pkgs.ddcutil ];
 
-  security.polkit = {
-    enable = true;
-    extraConfig = ''
-      polkit.addRule(function(action, subject) {
-        if (subject.isInGroup("wheel"))
-          return polkit.Result.YES;
-      });
-    '';
-  };
+  security.polkit.enable = true;
+
+  # Enable Noctalia's built-in polkit agent through its system defaults.
+  environment.etc."xdg/noctalia/10-polkit.toml".text = ''
+    [shell]
+    polkit_agent = true
+  '';
 
   services.tuned.enable = true;
-  services.upower.enable = true;
 
-  programs.niri.enable = true;
-  systemd.user.services.niri.enableDefaultPath = false;
+  programs.umbriel.enable = true;
 
   programs.noctalia = {
     enable = true;
@@ -43,26 +27,18 @@
     systemd.enable = true;
   };
 
-  programs.noctalia-greeter = {
+  services.displayManager.noctalia-greeter = {
     enable = true;
-    package = inputs.noctalia-greeter.packages.${pkgs.stdenv.hostPlatform.system}.default;
-
-    settings.cursor = {
-      theme = "Adwaita";
-      size = 24;
-      package = pkgs.adwaita-icon-theme;
+    settings = {
+      session.default = "umbriel";
+      cursor = {
+        theme = "Adwaita";
+        size = 24;
+        path = pkgs.adwaita-icon-theme;
+      };
     };
   };
 
-  fonts.packages = with pkgs; [
-    nerd-fonts.fira-code
-    nerd-fonts.droid-sans-mono
-    nerd-fonts.fira-code
-    nerd-fonts.iosevka
-    nerd-fonts.iosevka-term
-    nerd-fonts.jetbrains-mono
-    nerd-fonts.lekton
-    nerd-fonts.mononoki
-    nerd-fonts.terminess-ttf
-  ];
+  programs.luciole.enable = true;
+  services.gvfs.enable = true;
 }

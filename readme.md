@@ -8,13 +8,13 @@ I managed to write this configuration after a short tutorial on the nix language
 I refuse to apply abstraction layers beyond the base nix tools so this configuration will stay free of libraries and wrapped programs. I dont like home manager either.
 
 # Some features
-- Niri + Noctalia desktop.
-- Some overlays for nightly builds (neovim, firefox, noctalia).
+- Umbriel + Noctalia desktop, with the Noctalia greeter and Luciole file manager.
+- Pinned Noctalia components built with the Noctalia binary cache.
+- Some overlays for nightly builds (neovim, firefox).
 - Fish shell.
 - TODO: Manage secrets.
 - TODO: Upload all dotfiles and link them properly.
 - TODO: Upload wallpapers.
-- TODO: Migrate to Umbriel.
 
 # Resources
 For  beginners I highly recommend getting the basics down before even touching your new system, specifically learning the basics of the nix language, this short tutorial makes the research so much easier.
@@ -43,5 +43,3 @@ sudo nix-collect-garbage -d
 ![screenshot4](./docs/screenshots/rice4.png)
 
 ![screenshot3](./docs/screenshots/rice2.png)
-
-

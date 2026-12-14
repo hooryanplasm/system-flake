@@ -6,7 +6,7 @@
     ../../features/games.nix
     ../../features/editors.nix
     ../../features/firefox.nix
-    #../../services/postgres.nix
+    ../../features/desktop.nix
   ];
 
   boot.loader.systemd-boot.enable = true;
@@ -16,9 +16,9 @@
   networking.networkmanager.enable = true;
 
   # Plasma 6
-  services.displayManager.sddm.enable = true;
-  services.desktopManager.plasma6.enable = true;
-  programs.kdeconnect.enable = true;
+  # services.displayManager.sddm.enable = true;
+  # services.desktopManager.plasma6.enable = true;
+  # programs.kdeconnect.enable = true;
 
   # Enable touchpad support (enabled default in most desktopManager).
   # services.xserver.libinput.enable = true;

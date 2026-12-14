@@ -100,6 +100,18 @@
     kitty-themes
   ];
 
+  fonts.packages = with pkgs; [
+    nerd-fonts.fira-code
+    nerd-fonts.droid-sans-mono
+    nerd-fonts.fira-code
+    nerd-fonts.iosevka
+    nerd-fonts.iosevka-term
+    nerd-fonts.jetbrains-mono
+    nerd-fonts.lekton
+    nerd-fonts.mononoki
+    nerd-fonts.terminess-ttf
+  ];
+
   programs.mtr.enable = true;
   programs.gnupg.agent = {
     enable = true;
