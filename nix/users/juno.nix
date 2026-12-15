@@ -81,14 +81,16 @@
     hyfetch
     freshfetch
     ipfetch
+    #langs
     typescript
     gcc
+    # openjdk
+    zulu25
     bun
     nodejs
     pnpm
     python3
     postgresql
-    openjdk
     cmake
     mpv
     net-tools
@@ -115,7 +117,7 @@
   programs.mtr.enable = true;
   programs.gnupg.agent = {
     enable = true;
-    enableSSHSupport = true;
+    # The SSH agent is provided by gcr-ssh-agent (via gnome-keyring).
   };
 
   services.openssh = {

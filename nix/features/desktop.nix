@@ -22,6 +22,18 @@
 
   services.tuned.enable = true;
 
+  # Niri's NixOS module previously enabled this via mkDefault.
+  # It provides the Secret Service for apps and enables gcr-ssh-agent.
+  services.gnome.gnome-keyring.enable = true;
+  services.gnome.gcr-ssh-agent.enable = true;
+
+  # Point login shells at the GCR SSH agent socket.
+  environment.extraInit = ''
+    if [ -z "$SSH_AUTH_SOCK" ] && [ -n "$XDG_RUNTIME_DIR" ]; then
+      export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/gcr/ssh"
+    fi
+  '';
+
   programs.umbriel.enable = true;
 
   programs.noctalia = {
