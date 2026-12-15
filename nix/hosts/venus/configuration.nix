@@ -48,5 +48,7 @@
     wine64
     hamster
     nvtopPackages.intel
+
+    vesktop
   ];
 }

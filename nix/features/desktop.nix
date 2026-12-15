@@ -7,7 +7,10 @@
   ];
 
   # Optional DDC/CI backend for Noctalia's external-monitor brightness control.
-  environment.systemPackages = [ pkgs.ddcutil ];
+  environment.systemPackages = [
+    pkgs.ddcutil
+    pkgs.jq
+  ];
 
   security.polkit.enable = true;
 
