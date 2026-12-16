@@ -7,9 +7,11 @@
   ];
 
   # Optional DDC/CI backend for Noctalia's external-monitor brightness control.
-  environment.systemPackages = [
-    pkgs.ddcutil
-    pkgs.jq
+  environment.systemPackages = with pkgs; [
+    ddcutil
+    jq # Calibre?
+    gedit
+    ristretto
   ];
 
   security.polkit.enable = true;
@@ -19,10 +21,6 @@
     [shell]
     polkit_agent = true
   '';
-
-  xdg.mime.defaultApplications = {
-    "inode/directory" = "dev.noctalia.luciole.desktop";
-  };
 
   services.tuned.enable = true;
 
@@ -59,5 +57,8 @@
   };
 
   programs.luciole.enable = true;
+  xdg.mime.defaultApplications = {
+    "inode/directory" = "dev.noctalia.luciole.desktop";
+  };
   services.gvfs.enable = true;
 }
