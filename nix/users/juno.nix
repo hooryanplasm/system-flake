@@ -59,7 +59,7 @@
       amberol
       opencode
       pi-coding-agent
-      antigravity-ide
+      # antigravity-ide
       geogebra6
       aria2
       yt-dlp

@@ -20,6 +20,10 @@
     polkit_agent = true
   '';
 
+  xdg.mime.defaultApplications = {
+    "inode/directory" = "dev.noctalia.luciole.desktop";
+  };
+
   services.tuned.enable = true;
 
   # Niri's NixOS module previously enabled this via mkDefault.

@@ -7,7 +7,7 @@
     protonup-qt
     pcsx2
     umu-launcher
-    pandora-launcher
+    prismlauncher
     (retroarch.withCores (
       cores: with cores; [
         swanstation # PS1 - modern
